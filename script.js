@@ -51,11 +51,11 @@ window.addEventListener('resize', () => {
 
 // ===== TYPING ANIMATION =====
 const titles = [
-  'Cyber Security Engineer',
-  'Penetration Tester',
-  'Ethical Hacker',
-  'Security Researcher',
-  'Bug Bounty Hunter'
+  'Senior Security Engineer',
+  'Incident Response Specialist',
+  'AWS Cloud Security Expert',
+  'SIEM & EDR Analyst',
+  'SOAR Automation Engineer'
 ];
 
 let titleIndex = 0;
