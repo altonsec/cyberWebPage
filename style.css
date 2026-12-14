@@ -31,7 +31,7 @@ body {
   top: 0; left: 0;
   width: 100%; height: 100%;
   pointer-events: none;
-  opacity: 0.07;
+  opacity: 0.12;
   z-index: 0;
 }
 
@@ -120,12 +120,11 @@ a { text-decoration: none; color: inherit; }
 }
 
 .logo {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 700;
-  letter-spacing: -0.5px;
-  color: #fff;
+  color: var(--green);
   margin-right: auto;
-  font-family: 'JetBrains Mono', monospace;
+  filter: drop-shadow(0 0 8px rgba(0,255,136,0.4));
 }
 
 .dot { color: var(--green); }
@@ -340,8 +339,7 @@ a { text-decoration: none; color: inherit; }
   padding: 40px 0;
   position: relative;
   z-index: 1;
-  background: rgba(6,9,16,0.75);
-  backdrop-filter: blur(2px);
+  background: rgba(6,9,16,0.6);
 }
 
 .about-grid {
@@ -451,8 +449,7 @@ a { text-decoration: none; color: inherit; }
   padding: 80px 0;
   position: relative;
   z-index: 1;
-  background: rgba(8,11,18,0.82);
-  backdrop-filter: blur(2px);
+  background: rgba(8,11,18,0.6);
 }
 
 .services-grid {
@@ -510,8 +507,7 @@ a { text-decoration: none; color: inherit; }
 /* ===== CTA BANNER ===== */
 .cta-banner {
   padding: 90px 0;
-  background: rgba(10,6,22,0.88);
-  backdrop-filter: blur(4px);
+  background: rgba(10,6,22,0.6);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   text-align: center;
@@ -545,8 +541,7 @@ a { text-decoration: none; color: inherit; }
   padding: 80px 0;
   position: relative;
   z-index: 1;
-  background: rgba(6,9,16,0.78);
-  backdrop-filter: blur(2px);
+  background: rgba(6,9,16,0.6);
 }
 
 .contact-grid {
@@ -627,8 +622,7 @@ a { text-decoration: none; color: inherit; }
 .footer {
   padding: 32px 0;
   border-top: 1px solid var(--border);
-  background: rgba(4,6,12,0.92);
-  backdrop-filter: blur(4px);
+  background: rgba(4,6,12,0.7);
   position: relative;
   z-index: 1;
 }
