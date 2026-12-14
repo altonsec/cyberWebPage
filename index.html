@@ -443,15 +443,15 @@
         <form class="contact-form" id="contactForm">
           <div class="form-group">
             <label for="name">Name</label>
-            <input type="text" id="name" placeholder="Your full name" required />
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
           </div>
           <div class="form-group">
             <label for="email">Email</label>
-            <input type="email" id="email" placeholder="your@email.com" required />
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
           </div>
           <div class="form-group">
             <label for="concern">Security Concerns</label>
-            <textarea id="concern" rows="5" placeholder="Describe your security challenge..." required></textarea>
+            <textarea id="concern" name="message" rows="5" placeholder="Describe your security challenge..." required></textarea>
           </div>
           <button type="submit" class="btn-primary btn-full"><i class="fas fa-paper-plane"></i> Request Consultation</button>
         </form>
