@@ -144,7 +144,7 @@ a { text-decoration: none; color: inherit; }
 
 /* ===== HERO ===== */
 .hero {
-  min-height: calc(100vh - 60px);
+  min-height: auto;
   display: flex;
   align-items: center;
   padding-top: var(--nav-h);
@@ -334,7 +334,7 @@ a { text-decoration: none; color: inherit; }
 .section-subtitle { color: var(--text-muted); font-size: 1rem; max-width: 500px; margin: 0 auto; }
 
 /* ===== ABOUT ===== */
-.about { padding: 60px 0; }
+.about { padding: 40px 0; }
 
 .about-grid {
   display: grid;
