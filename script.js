@@ -15,7 +15,7 @@ let columns = Math.floor(canvas.width / fontSize);
 let drops = Array(columns).fill(1);
 
 function drawMatrix() {
-  ctx.fillStyle = 'rgba(8, 11, 20, 0.05)';
+  ctx.fillStyle = 'rgba(17, 19, 24, 0.05)';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.font = fontSize + 'px JetBrains Mono, monospace';
 
