@@ -505,37 +505,6 @@ a { text-decoration: none; color: inherit; }
 .service-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 10px; color: var(--text); }
 .service-card p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.7; }
 
-/* ===== CTA BANNER ===== */
-.cta-banner {
-  padding: 90px 0;
-  background: transparent;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  text-align: center;
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.cta-banner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, rgba(0,255,136,0.06) 0%, transparent 70%);
-}
-
-.cta-inner { position: relative; z-index: 1; }
-
-.cta-banner h2 {
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 700;
-  margin-bottom: 12px;
-  background: linear-gradient(135deg, #fff, var(--green));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.cta-banner p { color: var(--text-muted); margin-bottom: 32px; font-size: 1.05rem; }
 
 /* ===== EXPERIENCE ===== */
 .experience {
