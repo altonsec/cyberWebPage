@@ -59,203 +59,225 @@
           <svg viewBox="0 0 420 480" xmlns="http://www.w3.org/2000/svg" class="hacker-svg">
             <defs>
               <filter id="g1" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feGaussianBlur stdDeviation="2.5" result="b"/>
                 <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
               <filter id="g2" x="-80%" y="-80%" width="260%" height="260%">
                 <feGaussianBlur stdDeviation="8" result="b"/>
                 <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
-              <radialGradient id="bgR" cx="50%" cy="55%" r="50%">
-                <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:0.12"/>
-                <stop offset="55%" style="stop-color:#00ff88;stop-opacity:0.05"/>
-                <stop offset="100%" style="stop-color:#00ff88;stop-opacity:0"/>
-              </radialGradient>
-              <linearGradient id="hoodFill" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#1a0d30"/>
-                <stop offset="100%" style="stop-color:#0d0520"/>
+              <linearGradient id="figG" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#100828"/>
+                <stop offset="100%" style="stop-color:#06030f"/>
               </linearGradient>
-              <linearGradient id="hoodShad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#120920"/>
-                <stop offset="100%" style="stop-color:#080310"/>
-              </linearGradient>
-              <linearGradient id="screenG" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#020f14"/>
-                <stop offset="100%" style="stop-color:#010709"/>
-              </linearGradient>
-              <linearGradient id="deskG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <linearGradient id="monG" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" style="stop-color:#1e293b"/>
                 <stop offset="100%" style="stop-color:#0f172a"/>
               </linearGradient>
-              <!-- Screen glow -->
-              <radialGradient id="screenGlow" cx="50%" cy="100%" r="60%">
-                <stop offset="0%" style="stop-color:#00ff88;stop-opacity:0.18"/>
+              <linearGradient id="scrG" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#020c12"/>
+                <stop offset="100%" style="stop-color:#010608"/>
+              </linearGradient>
+              <radialGradient id="glowG" cx="50%" cy="40%" r="55%">
+                <stop offset="0%" style="stop-color:#00ff88;stop-opacity:0.22"/>
+                <stop offset="60%" style="stop-color:#00ff88;stop-opacity:0.05"/>
                 <stop offset="100%" style="stop-color:#00ff88;stop-opacity:0"/>
+              </radialGradient>
+              <radialGradient id="purpG" cx="20%" cy="35%" r="35%">
+                <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:0.18"/>
+                <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:0"/>
               </radialGradient>
             </defs>
 
-            <!-- AMBIENT BG -->
-            <ellipse cx="210" cy="280" rx="200" ry="175" fill="url(#bgR)"/>
+            <!-- ATMOSPHERE -->
+            <ellipse cx="210" cy="185" rx="210" ry="155" fill="url(#glowG)"/>
+            <ellipse cx="70" cy="155" rx="130" ry="110" fill="url(#purpG)"/>
 
-            <!-- Dashed orbit rings -->
-            <circle cx="210" cy="240" r="178" fill="none" stroke="#00ff88" stroke-width="0.4" stroke-dasharray="3 9" opacity="0.12"/>
-            <circle cx="210" cy="240" r="198" fill="none" stroke="#7c3aed" stroke-width="0.4" stroke-dasharray="5 11" opacity="0.09"/>
+            <!-- LEFT MONITOR (angled -20°) -->
+            <g transform="rotate(-20, 79, 148)">
+              <rect x="2" y="88" width="154" height="118" rx="5" fill="url(#monG)" stroke="#2a3a55" stroke-width="1.2"/>
+              <rect x="10" y="96" width="138" height="101" rx="3" fill="url(#scrG)"/>
+              <rect x="10" y="96" width="138" height="101" rx="3" fill="none" stroke="#7c3aed" stroke-width="0.7" opacity="0.7"/>
+              <text x="17" y="109" font-family="monospace" font-size="5.8" fill="#a855f7" font-weight="700" opacity="0.95">◉ SIEM  —  LIVE</text>
+              <line x1="10" y1="113" x2="148" y2="113" stroke="#7c3aed" stroke-width="0.4" opacity="0.4"/>
+              <circle cx="17" cy="124" r="2.5" fill="#ff4444"/>
+              <text x="24" y="128" font-family="monospace" font-size="5" fill="#ff6666">CRIT Brute-force 192.168.1.5</text>
+              <circle cx="17" cy="136" r="2.5" fill="#ffaa00"/>
+              <text x="24" y="140" font-family="monospace" font-size="5" fill="#ffcc66">HIGH Lateral movement</text>
+              <circle cx="17" cy="148" r="2.5" fill="#ffaa00"/>
+              <text x="24" y="152" font-family="monospace" font-size="5" fill="#ffcc66">HIGH Exfil attempt blocked</text>
+              <circle cx="17" cy="160" r="2.5" fill="#00ff88"/>
+              <text x="24" y="164" font-family="monospace" font-size="5" fill="#00cc66">OK   Firewall rules synced</text>
+              <rect x="17" y="175" width="7" height="10" fill="#7c3aed" opacity="0.6" rx="1"/>
+              <rect x="27" y="171" width="7" height="14" fill="#7c3aed" opacity="0.7" rx="1"/>
+              <rect x="37" y="168" width="7" height="17" fill="#a855f7" opacity="0.8" rx="1"/>
+              <rect x="47" y="172" width="7" height="13" fill="#7c3aed" opacity="0.6" rx="1"/>
+              <rect x="57" y="169" width="7" height="16" fill="#a855f7" opacity="0.7" rx="1"/>
+              <rect x="67" y="174" width="7" height="11" fill="#7c3aed" opacity="0.6" rx="1"/>
+              <rect x="72" y="206" width="10" height="18" fill="#1e293b"/>
+              <rect x="58" y="224" width="38" height="5" rx="2" fill="#1e293b" stroke="#2a3a55" stroke-width="0.8"/>
+            </g>
 
-            <!-- ── FLOATING CARDS ── -->
+            <!-- CENTER MONITOR -->
+            <rect x="82" y="52" width="256" height="188" rx="6" fill="url(#monG)" stroke="#2a3a55" stroke-width="1.5"/>
+            <rect x="92" y="61" width="236" height="169" rx="4" fill="url(#scrG)"/>
+            <rect x="92" y="61" width="236" height="169" rx="4" fill="none" stroke="#00ff88" stroke-width="0.8" opacity="0.6"/>
+            <circle cx="210" cy="57" r="2.5" fill="#2a3a55"/>
+            <text x="102" y="78" font-family="monospace" font-size="6.5" fill="#00ff88" opacity="0.95" filter="url(#g1)">┌──(alton㉿sec-ops)-[~/investigations]</text>
+            <text x="102" y="90" font-family="monospace" font-size="6.2" fill="#00ff88" opacity="0.9">└─$ sudo nmap -sV --script vuln 10.0.0.0/24</text>
+            <text x="102" y="101" font-family="monospace" font-size="5.8" fill="#475569">Starting Nmap 7.94 · 2026-12-13 03:14 UTC</text>
+            <text x="102" y="112" font-family="monospace" font-size="5.8" fill="#00cc66">[+] 10.0.0.5  — 22/tcp  ssh    OpenSSH 8.9</text>
+            <text x="102" y="122" font-family="monospace" font-size="5.8" fill="#ff4444" filter="url(#g1)">[!] 10.0.0.8  — VULN: CVE-2023-44487 HTTP/2</text>
+            <text x="102" y="132" font-family="monospace" font-size="5.8" fill="#00cc66">[+] 10.0.0.12 — 443/tcp TLS 1.3 OK</text>
+            <text x="102" y="142" font-family="monospace" font-size="5.8" fill="#ff4444" filter="url(#g1)">[!] 10.0.0.21 — VULN: Log4Shell CVE-2021-44228</text>
+            <text x="102" y="152" font-family="monospace" font-size="5.8" fill="#ffaa00">[*] 10.0.0.33 — 3389/tcp rdp    MS Terminal</text>
+            <text x="102" y="162" font-family="monospace" font-size="5.8" fill="#00cc66">[+] Scan complete — 254 hosts · 2 CRITICAL</text>
+            <text x="102" y="175" font-family="monospace" font-size="6.5" fill="#00ff88" filter="url(#g1)">└─$ generate-report --format pdf<tspan fill="#fff" opacity="0.4"> █</tspan></text>
+            <rect x="202" y="240" width="16" height="20" fill="#1e293b"/>
+            <rect x="180" y="260" width="60" height="6" rx="3" fill="#1e293b" stroke="#2a3a55" stroke-width="1"/>
+
+            <!-- RIGHT MONITOR (angled +20°) -->
+            <g transform="rotate(20, 341, 148)">
+              <rect x="264" y="88" width="154" height="118" rx="5" fill="url(#monG)" stroke="#2a3a55" stroke-width="1.2"/>
+              <rect x="272" y="96" width="138" height="101" rx="3" fill="url(#scrG)"/>
+              <rect x="272" y="96" width="138" height="101" rx="3" fill="none" stroke="#00ff88" stroke-width="0.7" opacity="0.55"/>
+              <text x="279" y="109" font-family="monospace" font-size="5.8" fill="#00ff88" font-weight="700" opacity="0.95">◉ THREAT MAP  —  LIVE</text>
+              <line x1="272" y1="113" x2="410" y2="113" stroke="#00ff88" stroke-width="0.4" opacity="0.3"/>
+              <circle cx="341" cy="150" r="9" fill="#00ff88" opacity="0.12" stroke="#00ff88" stroke-width="1.2"/>
+              <text x="341" y="153" font-family="monospace" font-size="5" fill="#00ff88" text-anchor="middle">HQ</text>
+              <circle cx="296" cy="135" r="5.5" fill="#7c3aed" opacity="0.2" stroke="#a855f7" stroke-width="0.9"/>
+              <circle cx="386" cy="132" r="5.5" fill="#7c3aed" opacity="0.2" stroke="#a855f7" stroke-width="0.9"/>
+              <circle cx="301" cy="170" r="5" fill="#ff4444" opacity="0.25" stroke="#ff4444" stroke-width="0.9"/>
+              <circle cx="380" cy="165" r="5" fill="#00ff88" opacity="0.2" stroke="#00ff88" stroke-width="0.9"/>
+              <circle cx="323" cy="183" r="4" fill="#ffaa00" opacity="0.2" stroke="#ffaa00" stroke-width="0.9"/>
+              <line x1="341" y1="150" x2="296" y2="135" stroke="#a855f7" stroke-width="0.6" opacity="0.5"/>
+              <line x1="341" y1="150" x2="386" y2="132" stroke="#a855f7" stroke-width="0.6" opacity="0.5"/>
+              <line x1="341" y1="150" x2="301" y2="170" stroke="#ff4444" stroke-width="0.9" opacity="0.6" stroke-dasharray="2 2"/>
+              <line x1="341" y1="150" x2="380" y2="165" stroke="#00ff88" stroke-width="0.6" opacity="0.5"/>
+              <line x1="341" y1="150" x2="323" y2="183" stroke="#ffaa00" stroke-width="0.6" opacity="0.4"/>
+              <circle cx="279" cy="194" r="2.5" fill="#ff4444"/>
+              <text x="285" y="197" font-family="monospace" font-size="4.8" fill="#94a3b8">ACTIVE THREAT</text>
+              <circle cx="279" cy="203" r="2.5" fill="#00ff88"/>
+              <text x="285" y="206" font-family="monospace" font-size="4.8" fill="#94a3b8">SECURE NODE</text>
+              <rect x="338" y="206" width="10" height="18" fill="#1e293b"/>
+              <rect x="324" y="224" width="38" height="5" rx="2" fill="#1e293b" stroke="#2a3a55" stroke-width="0.8"/>
+            </g>
+
+            <!-- DESK -->
+            <rect x="20" y="268" width="380" height="14" rx="4" fill="#1a2235" stroke="#2a3a55" stroke-width="1"/>
+            <rect x="148" y="260" width="124" height="10" rx="3" fill="#141c2e" stroke="#2a3a55" stroke-width="0.7"/>
+            <rect x="152" y="262" width="116" height="2" rx="1" fill="#243050" opacity="0.8"/>
+            <rect x="154" y="266" width="112" height="2" rx="1" fill="#243050" opacity="0.5"/>
+            <rect x="296" y="258" width="22" height="14" rx="5" fill="#141c2e" stroke="#2a3a55" stroke-width="0.7"/>
+            <line x1="307" y1="258" x2="307" y2="272" stroke="#2a3a55" stroke-width="0.6"/>
+
+            <!-- Screen glow on scene -->
+            <ellipse cx="210" cy="210" rx="145" ry="85" fill="#00ff88" opacity="0.04" filter="url(#g2)"/>
+
+            <!-- ══ HOODED FIGURE (dark silhouette in front of screens) ══ -->
+
+            <!-- Chair back -->
+            <rect x="170" y="280" width="80" height="7" rx="3" fill="#12192a" stroke="#1e2d44" stroke-width="0.8"/>
+            <!-- Shadow -->
+            <ellipse cx="210" cy="280" rx="60" ry="6" fill="#000" opacity="0.35"/>
+
+            <!-- BODY -->
+            <path d="M 148,280 L 142,235 Q 158,218 210,214 Q 262,218 278,235 L 272,280 Z" fill="url(#figG)"/>
+            <path d="M 210,218 L 210,280" stroke="#1e0a40" stroke-width="1" opacity="0.5"/>
+            <path d="M 173,232 Q 210,226 247,232" stroke="#1e0a40" stroke-width="0.8" fill="none" opacity="0.4"/>
+            <!-- Rim light from screens -->
+            <path d="M 148,280 L 142,235 Q 158,218 180,215" fill="none" stroke="#00ff88" stroke-width="1.0" opacity="0.15"/>
+            <path d="M 272,280 L 278,235 Q 262,218 240,215" fill="none" stroke="#00ff88" stroke-width="1.0" opacity="0.15"/>
+            <!-- Hoodie hem -->
+            <path d="M 150,268 Q 210,274 270,268 Q 272,278 210,280 Q 148,278 150,268 Z" fill="#08030f" opacity="0.5"/>
+            <!-- Circuit detail -->
+            <g stroke="#7c3aed" stroke-width="0.7" fill="none" opacity="0.28" filter="url(#g1)">
+              <path d="M 176,250 L 186,250 L 186,262 L 198,262"/>
+              <circle cx="198" cy="262" r="2" fill="#7c3aed"/>
+              <path d="M 244,250 L 234,250 L 234,262 L 222,262"/>
+              <circle cx="222" cy="262" r="2" fill="#7c3aed"/>
+            </g>
+
+            <!-- LEFT ARM -->
+            <path d="M 142,236 Q 110,254 104,276 Q 120,282 136,276 Q 138,258 158,240 Z" fill="url(#figG)"/>
+            <ellipse cx="112" cy="278" rx="14" ry="8" fill="#08030f"/>
+            <path d="M 100,275 Q 101,284 112,286 Q 123,284 124,275" fill="#08030f"/>
+            <path d="M 100,275 Q 101,284 112,286 Q 123,284 124,275" fill="none" stroke="#00ff88" stroke-width="0.7" opacity="0.15"/>
+
+            <!-- RIGHT ARM -->
+            <path d="M 278,236 Q 310,254 316,276 Q 300,282 284,276 Q 282,258 262,240 Z" fill="url(#figG)"/>
+            <ellipse cx="308" cy="278" rx="14" ry="8" fill="#08030f"/>
+            <path d="M 296,275 Q 297,284 308,286 Q 319,284 320,275" fill="#08030f"/>
+            <path d="M 296,275 Q 297,284 308,286 Q 319,284 320,275" fill="none" stroke="#00ff88" stroke-width="0.7" opacity="0.15"/>
+
+            <!-- NECK -->
+            <rect x="197" y="186" width="26" height="30" rx="8" fill="url(#figG)"/>
+
+            <!-- HEAD -->
+            <ellipse cx="210" cy="165" rx="50" ry="48" fill="url(#figG)"/>
+
+            <!-- HOOD -->
+            <path d="M 150,215 Q 136,178 142,136 Q 155,96 184,76 Q 198,68 210,67 Q 222,68 236,76 Q 265,96 278,136 Q 284,178 270,215 Q 250,198 210,196 Q 170,198 150,215 Z" fill="url(#figG)"/>
+            <path d="M 210,70 Q 208,132 210,196" stroke="#1e0a40" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M 168,152 Q 165,180 167,207" stroke="#1e0a40" stroke-width="0.9" fill="none" opacity="0.4"/>
+            <path d="M 252,152 Q 255,180 253,207" stroke="#1e0a40" stroke-width="0.9" fill="none" opacity="0.4"/>
+            <path d="M 182,136 Q 178,170 180,202" stroke="#1e0a40" stroke-width="0.7" fill="none" opacity="0.3"/>
+            <path d="M 238,136 Q 242,170 240,202" stroke="#1e0a40" stroke-width="0.7" fill="none" opacity="0.3"/>
+            <!-- Hood inner shadow -->
+            <path d="M 158,212 Q 148,185 152,148 Q 162,110 183,90 Q 198,78 210,76 Q 222,78 237,90 Q 258,110 268,148 Q 272,185 262,212 Q 246,200 210,198 Q 174,200 158,212 Z" fill="#04010a" opacity="0.6"/>
+            <!-- Screen rim light on hood -->
+            <path d="M 165,145 Q 188,135 210,133 Q 232,135 255,145" fill="none" stroke="#00ff88" stroke-width="0.7" opacity="0.14"/>
+
+            <!-- FLOATING CARDS -->
             <!-- Left card: Firewall -->
-            <g transform="translate(8,80) rotate(-7,60,45)">
-              <rect x="0" y="0" width="115" height="70" rx="10" fill="#0d1117" stroke="#00ff88" stroke-width="0.9" opacity="0.95"/>
-              <rect x="0" y="0" width="115" height="20" rx="10" fill="#00ff88" opacity="0.07"/>
-              <circle cx="13" cy="10" r="3.5" fill="#00ff88" opacity="0.7" filter="url(#g1)"/>
-              <text x="22" y="14" font-family="Inter,sans-serif" font-size="6.5" font-weight="700" fill="#00ff88" opacity="0.9">FIREWALL ACTIVE</text>
-              <circle cx="13" cy="31" r="2.8" fill="#00ff88"/>
-              <text x="20" y="35" font-family="monospace" font-size="6" fill="#94a3b8">IDS / IPS</text>
-              <text x="90" y="35" font-family="monospace" font-size="6" fill="#00ff88">ON</text>
-              <circle cx="13" cy="46" r="2.8" fill="#00ff88"/>
-              <text x="20" y="50" font-family="monospace" font-size="6" fill="#94a3b8">Encryption</text>
-              <text x="90" y="50" font-family="monospace" font-size="6" fill="#00ff88">ON</text>
-              <circle cx="13" cy="61" r="2.8" fill="#ffaa00"/>
-              <text x="20" y="65" font-family="monospace" font-size="6" fill="#94a3b8">Threat Scan</text>
-              <text x="82" y="65" font-family="monospace" font-size="6" fill="#ffaa00">RUN</text>
+            <g transform="translate(5,295) rotate(-5,57,36)">
+              <rect x="0" y="0" width="114" height="68" rx="10" fill="#0d1117" stroke="#00ff88" stroke-width="0.9" opacity="0.95"/>
+              <rect x="0" y="0" width="114" height="19" rx="10" fill="#00ff88" opacity="0.07"/>
+              <circle cx="11" cy="10" r="3" fill="#00ff88" opacity="0.7" filter="url(#g1)"/>
+              <text x="19" y="13" font-family="Inter,sans-serif" font-size="6.2" font-weight="700" fill="#00ff88" opacity="0.9">FIREWALL ACTIVE</text>
+              <circle cx="11" cy="29" r="2.6" fill="#00ff88"/>
+              <text x="18" y="33" font-family="monospace" font-size="5.8" fill="#94a3b8">IDS / IPS</text>
+              <text x="88" y="33" font-family="monospace" font-size="5.8" fill="#00ff88">ON</text>
+              <circle cx="11" cy="43" r="2.6" fill="#00ff88"/>
+              <text x="18" y="47" font-family="monospace" font-size="5.8" fill="#94a3b8">Encryption</text>
+              <text x="88" y="47" font-family="monospace" font-size="5.8" fill="#00ff88">ON</text>
+              <circle cx="11" cy="57" r="2.6" fill="#ffaa00"/>
+              <text x="18" y="61" font-family="monospace" font-size="5.8" fill="#94a3b8">Threat Scan</text>
+              <text x="81" y="61" font-family="monospace" font-size="5.8" fill="#ffaa00">RUN</text>
             </g>
 
-            <!-- Right card: Score -->
-            <g transform="translate(285,55) rotate(6,55,50)">
-              <rect x="0" y="0" width="108" height="80" rx="10" fill="#0d1117" stroke="#7c3aed" stroke-width="0.9" opacity="0.95"/>
-              <rect x="0" y="0" width="108" height="20" rx="10" fill="#7c3aed" opacity="0.09"/>
-              <text x="12" y="14" font-family="Inter,sans-serif" font-size="6.5" font-weight="700" fill="#a855f7" opacity="0.9">SECURITY SCORE</text>
-              <circle cx="54" cy="52" r="22" fill="none" stroke="#1e293b" stroke-width="5"/>
-              <circle cx="54" cy="52" r="22" fill="none" stroke="#7c3aed" stroke-width="5"
-                stroke-dasharray="111 27" stroke-dashoffset="34" stroke-linecap="round"/>
-              <text x="54" y="57" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">94</text>
+            <!-- Right card: Security Score -->
+            <g transform="translate(290,292) rotate(5,55,48)">
+              <rect x="0" y="0" width="110" height="78" rx="10" fill="#0d1117" stroke="#7c3aed" stroke-width="0.9" opacity="0.95"/>
+              <rect x="0" y="0" width="110" height="19" rx="10" fill="#7c3aed" opacity="0.09"/>
+              <text x="12" y="13" font-family="Inter,sans-serif" font-size="6.2" font-weight="700" fill="#a855f7" opacity="0.9">SECURITY SCORE</text>
+              <circle cx="55" cy="52" r="22" fill="none" stroke="#1e293b" stroke-width="5"/>
+              <circle cx="55" cy="52" r="22" fill="none" stroke="#7c3aed" stroke-width="5"
+                stroke-dasharray="121 27" stroke-dashoffset="34" stroke-linecap="round"/>
+              <text x="55" y="57" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">94</text>
             </g>
 
-            <!-- Bottom-right card: Activity -->
-            <g transform="translate(288,338) rotate(3,56,38)">
-              <rect x="0" y="0" width="110" height="62" rx="10" fill="#0d1117" stroke="#00ff88" stroke-width="0.8" opacity="0.9"/>
-              <rect x="0" y="0" width="110" height="19" rx="10" fill="#00ff88" opacity="0.06"/>
-              <text x="10" y="13" font-family="Inter,sans-serif" font-size="6.5" font-weight="700" fill="#00ff88" opacity="0.85">RECENT ACTIVITY</text>
-              <text x="10" y="30" font-family="monospace" font-size="5.5" fill="#64748b">12:04</text>
-              <text x="32" y="30" font-family="monospace" font-size="5.5" fill="#94a3b8">Vuln patched</text>
-              <circle cx="100" cy="27" r="2.8" fill="#00ff88"/>
-              <text x="10" y="43" font-family="monospace" font-size="5.5" fill="#64748b">11:51</text>
-              <text x="32" y="43" font-family="monospace" font-size="5.5" fill="#94a3b8">Audit complete</text>
-              <circle cx="100" cy="40" r="2.8" fill="#00ff88"/>
-              <text x="10" y="56" font-family="monospace" font-size="5.5" fill="#64748b">11:30</text>
-              <text x="32" y="56" font-family="monospace" font-size="5.5" fill="#94a3b8">Pentest report</text>
-              <circle cx="100" cy="53" r="2.8" fill="#7c3aed"/>
+            <!-- Bottom tags -->
+            <g filter="url(#g1)" transform="translate(14,385)">
+              <rect x="0" y="0" width="78" height="17" rx="8.5" fill="#00ff88" opacity="0.09" stroke="#00ff88" stroke-width="0.7"/>
+              <circle cx="11" cy="8.5" r="2.8" fill="#00ff88" opacity="0.7"/>
+              <text x="19" y="12" font-family="Inter,sans-serif" font-size="6" font-weight="600" fill="#00ff88" opacity="0.8">99.9% Uptime</text>
+            </g>
+            <g filter="url(#g1)" transform="translate(316,385)">
+              <rect x="0" y="0" width="82" height="17" rx="8.5" fill="#7c3aed" opacity="0.1" stroke="#7c3aed" stroke-width="0.7"/>
+              <circle cx="11" cy="8.5" r="2.8" fill="#a855f7" opacity="0.7"/>
+              <text x="19" y="12" font-family="Inter,sans-serif" font-size="6" font-weight="600" fill="#a855f7" opacity="0.8">Zero Incidents</text>
             </g>
 
-            <!-- ── DESK ── -->
-            <rect x="55" y="368" width="310" height="14" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-
-            <!-- ── LAPTOP ── -->
-            <!-- Base hinge -->
-            <rect x="88" y="358" width="244" height="13" rx="4" fill="url(#deskG)" stroke="#334155" stroke-width="1"/>
-            <!-- Laptop screen back (behind figure since figure faces away — screen faces viewer) -->
-            <rect x="70" y="240" width="280" height="122" rx="8" fill="url(#deskG)" stroke="#334155" stroke-width="1.2"/>
-            <!-- Screen surface -->
-            <rect x="80" y="248" width="260" height="104" rx="5" fill="url(#screenG)"/>
-            <rect x="80" y="248" width="260" height="104" rx="5" fill="none" stroke="#00ff88" stroke-width="0.7" opacity="0.55"/>
-            <!-- Screen glow below figure -->
-            <rect x="80" y="310" width="260" height="42" rx="5" fill="url(#screenGlow)"/>
-            <!-- Screen content -->
-            <text x="90" y="265" font-family="monospace" font-size="6.5" fill="#00ff88" opacity="0.95" filter="url(#g1)">┌──(alton㉿sec)-[~]</text>
-            <text x="90" y="276" font-family="monospace" font-size="6" fill="#00ff88" opacity="0.9">└─$ nmap -sV --script vuln 10.10.0.1</text>
-            <text x="90" y="287" font-family="monospace" font-size="5.8" fill="#64748b">Starting Nmap 7.94...</text>
-            <text x="90" y="297" font-family="monospace" font-size="5.8" fill="#00cc66">[+] 22/tcp  ssh    OpenSSH 8.9</text>
-            <text x="90" y="307" font-family="monospace" font-size="5.8" fill="#ff4444" filter="url(#g1)">[!] 80/tcp  VULN: CVE-2023-44487</text>
-            <text x="90" y="317" font-family="monospace" font-size="5.8" fill="#00cc66">[+] 443/tcp https  TLS 1.3 OK</text>
-            <text x="90" y="327" font-family="monospace" font-size="5.8" fill="#ffaa00">[*] Generating report...</text>
-            <text x="90" y="340" font-family="monospace" font-size="6.5" fill="#00ff88" filter="url(#g1)">└─$ <tspan fill="#fff" opacity="0.6">_</tspan></text>
-            <!-- Webcam dot -->
-            <circle cx="210" cy="252" r="2.2" fill="#334155"/>
-
-            <!-- ══ HOODED FIGURE — BACK VIEW ══ -->
-
-            <!-- Shadow on floor -->
-            <ellipse cx="210" cy="373" rx="62" ry="8" fill="#000" opacity="0.3"/>
-
-            <!-- BODY — hoodie torso back view — broad shoulders, rectangular masculine build -->
-            <path d="M 142,372 L 136,296 Q 154,276 210,272 Q 266,276 284,296 L 278,372 Z" fill="url(#hoodFill)"/>
-
-            <!-- Back panel detail / seam -->
-            <path d="M 210,276 L 210,372" stroke="#2d1b4e" stroke-width="1" opacity="0.5"/>
-            <path d="M 172,292 Q 210,286 248,292" stroke="#2d1b4e" stroke-width="1" fill="none" opacity="0.4"/>
-
-            <!-- Hoodie back pocket / hem -->
-            <path d="M 148,357 Q 210,362 272,357 Q 275,370 210,372 Q 145,370 148,357 Z" fill="#120920" opacity="0.6"/>
-
-            <!-- LEFT ARM — bulky, hangs straight -->
-            <path d="M 136,298 Q 104,324 98,362 Q 116,374 132,366 Q 136,336 158,310 Z" fill="url(#hoodFill)"/>
-            <!-- Left cuff -->
-            <ellipse cx="108" cy="367" rx="15" ry="10" fill="#1a1030"/>
-            <path d="M 95,364 Q 96,374 108,377 Q 120,374 121,364" fill="#1a1030"/>
-
-            <!-- RIGHT ARM — bulky, hangs straight -->
-            <path d="M 284,298 Q 316,324 322,362 Q 304,374 288,366 Q 284,336 262,310 Z" fill="url(#hoodFill)"/>
-            <!-- Right cuff -->
-            <ellipse cx="312" cy="367" rx="15" ry="10" fill="#1a1030"/>
-            <path d="M 299,364 Q 300,374 312,377 Q 324,374 325,364" fill="#1a1030"/>
-
-            <!-- NECK back — wider, masculine -->
-            <rect x="195" y="250" width="30" height="26" rx="7" fill="#1a0d30"/>
-
-            <!-- HEAD back — slightly wider -->
-            <ellipse cx="210" cy="215" rx="54" ry="52" fill="url(#hoodFill)"/>
-
-            <!-- HOOD — wide, draping, back view -->
-            <!-- Outer hood shape -->
-            <path d="M 146,268 Q 134,226 140,180 Q 152,136 182,114 Q 197,106 210,105 Q 223,106 238,114 Q 268,136 280,180 Q 286,226 274,268 Q 252,250 210,248 Q 168,250 146,268 Z" fill="url(#hoodFill)"/>
-
-            <!-- Hood center crease / fold -->
-            <path d="M 210,112 Q 208,160 210,248" stroke="#2d1b4e" stroke-width="1.5" fill="none" opacity="0.6"/>
-
-            <!-- Hood fabric folds left -->
-            <path d="M 165,200 Q 162,230 165,258" stroke="#2d1b4e" stroke-width="1" fill="none" opacity="0.4"/>
-            <path d="M 178,185 Q 174,220 176,252" stroke="#2d1b4e" stroke-width="0.8" fill="none" opacity="0.3"/>
-
-            <!-- Hood fabric folds right -->
-            <path d="M 255,200 Q 258,230 255,258" stroke="#2d1b4e" stroke-width="1" fill="none" opacity="0.4"/>
-            <path d="M 242,185 Q 246,220 244,252" stroke="#2d1b4e" stroke-width="0.8" fill="none" opacity="0.3"/>
-
-            <!-- Hood inner shadow (depth) -->
-            <path d="M 154,264 Q 148,238 152,192 Q 160,152 182,128 Q 197,116 210,114 Q 223,116 238,128 Q 260,152 268,192 Q 272,238 266,264 Q 250,252 210,250 Q 170,252 154,264 Z" fill="#0a0318" opacity="0.5"/>
-
-            <!-- Hood top highlight -->
-            <path d="M 190,112 Q 210,108 230,112 Q 220,122 210,124 Q 200,122 190,112 Z" fill="#2d1b4e" opacity="0.4"/>
-
-            <!-- Screen light cast on hood — green tint -->
-            <ellipse cx="210" cy="258" rx="55" ry="18" fill="#00ff88" opacity="0.04" filter="url(#g2)"/>
-
-            <!-- CIRCUIT LINES on hoodie back -->
-            <g stroke="#7c3aed" stroke-width="0.7" fill="none" opacity="0.3" filter="url(#g1)">
-              <path d="M 175,310 L 185,310 L 185,325 L 198,325"/>
-              <circle cx="198" cy="325" r="2" fill="#7c3aed"/>
-              <path d="M 245,310 L 235,310 L 235,325 L 222,325"/>
-              <circle cx="222" cy="325" r="2" fill="#7c3aed"/>
-              <path d="M 210,335 L 210,348"/>
-              <circle cx="210" cy="348" r="2" fill="#7c3aed" opacity="0.5"/>
-            </g>
-
-            <!-- Floating code tags -->
-            <g font-family="Inter,sans-serif" font-size="7" font-weight="600">
-              <g filter="url(#g1)">
-                <rect x="20" y="310" width="54" height="17" rx="8" fill="#00ff88" opacity="0.09" stroke="#00ff88" stroke-width="0.7"/>
-                <text x="28" y="322" fill="#00ff88" opacity="0.75">🔒 Secure</text>
-              </g>
-              <g filter="url(#g1)">
-                <rect x="20" y="175" width="52" height="17" rx="8" fill="#7c3aed" opacity="0.1" stroke="#7c3aed" stroke-width="0.7"/>
-                <text x="26" y="187" fill="#a855f7" opacity="0.8">⚡ Expert</text>
-              </g>
-            </g>
-
-            <!-- Shield floating top-center -->
-            <g transform="translate(188,22)" filter="url(#g2)" opacity="0.8">
+            <!-- Shield bottom-center -->
+            <g transform="translate(188,408)" filter="url(#g2)" opacity="0.7">
               <path d="M22,2 L42,10 L42,26 Q42,38 22,46 Q2,38 2,26 L2,10 Z" fill="#00ff88" opacity="0.1"/>
               <path d="M22,2 L42,10 L42,26 Q42,38 22,46 Q2,38 2,26 L2,10 Z" fill="none" stroke="#00ff88" stroke-width="1.5"/>
               <path d="M14,24 L19,30 L30,18" stroke="#00ff88" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             </g>
+
+            <!-- Orbit ring -->
+            <circle cx="210" cy="165" r="168" fill="none" stroke="#00ff88" stroke-width="0.3" stroke-dasharray="3 9" opacity="0.08"/>
           </svg>
 
           <div class="pulse-ring ring-1"></div>
