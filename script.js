@@ -15,7 +15,7 @@ let columns = Math.floor(canvas.width / fontSize);
 let drops = Array(columns).fill(1);
 
 function drawMatrix() {
-  ctx.fillStyle = 'rgba(17, 19, 24, 0.05)';
+  ctx.fillStyle = 'rgba(26, 31, 46, 0.05)';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.font = fontSize + 'px JetBrains Mono, monospace';
 
@@ -94,10 +94,10 @@ setTimeout(type, 500);
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
   if (window.scrollY > 50) {
-    navbar.style.background = 'rgba(8, 11, 20, 0.98)';
+    navbar.style.background = 'rgba(26, 31, 46, 0.98)';
     navbar.style.borderBottomColor = 'rgba(0,255,136,0.1)';
   } else {
-    navbar.style.background = 'rgba(8, 11, 20, 0.88)';
+    navbar.style.background = 'rgba(26, 31, 46, 0.95)';
     navbar.style.borderBottomColor = '#1a2235';
   }
 });
