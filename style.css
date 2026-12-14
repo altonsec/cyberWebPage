@@ -2,16 +2,16 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #080b14;
-  --bg-card: #0d1117;
-  --bg-card2: #090d16;
+  --bg: #060910;
+  --bg-card: rgba(13,17,23,0.85);
+  --bg-card2: rgba(8,11,18,0.9);
   --green: #00ff88;
   --green-dim: #00cc66;
   --purple: #7c3aed;
   --purple-light: #a855f7;
-  --text: #e2e8f0;
-  --text-muted: #8892a4;
-  --border: #1a2235;
+  --text: #f0f4f8;
+  --text-muted: #9aaabb;
+  --border: #1e2d42;
   --nav-h: 72px;
 }
 
@@ -21,7 +21,18 @@ body {
   font-family: 'Inter', sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.7;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* ===== GLOBAL MATRIX CANVAS ===== */
+#matrixCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0.07;
+  z-index: 0;
 }
 
 a { text-decoration: none; color: inherit; }
@@ -91,7 +102,7 @@ a { text-decoration: none; color: inherit; }
   position: fixed;
   top: 0; left: 0; right: 0;
   height: var(--nav-h);
-  z-index: 1000;
+  z-index: 100;
   background: rgba(8, 11, 20, 0.88);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
@@ -149,19 +160,10 @@ a { text-decoration: none; color: inherit; }
   align-items: center;
   padding-top: var(--nav-h);
   position: relative;
+  z-index: 1;
   overflow: hidden;
   background: radial-gradient(ellipse at 70% 50%, rgba(124,58,237,0.08) 0%, transparent 60%),
               radial-gradient(ellipse at 20% 80%, rgba(0,255,136,0.05) 0%, transparent 50%);
-}
-
-/* Matrix canvas */
-#matrixCanvas {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-  opacity: 0.18;
-  z-index: 0;
 }
 
 .hero-content {
@@ -334,7 +336,13 @@ a { text-decoration: none; color: inherit; }
 .section-subtitle { color: var(--text-muted); font-size: 1rem; max-width: 500px; margin: 0 auto; }
 
 /* ===== ABOUT ===== */
-.about { padding: 40px 0; }
+.about {
+  padding: 40px 0;
+  position: relative;
+  z-index: 1;
+  background: rgba(6,9,16,0.75);
+  backdrop-filter: blur(2px);
+}
 
 .about-grid {
   display: grid;
@@ -439,7 +447,13 @@ a { text-decoration: none; color: inherit; }
 .skill-item i { color: var(--green); font-size: 0.8rem; }
 
 /* ===== SERVICES ===== */
-.services { padding: 110px 0; background: var(--bg-card2); }
+.services {
+  padding: 80px 0;
+  position: relative;
+  z-index: 1;
+  background: rgba(8,11,18,0.82);
+  backdrop-filter: blur(2px);
+}
 
 .services-grid {
   display: grid;
@@ -448,7 +462,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .service-card {
-  background: var(--bg-card);
+  background: rgba(13,17,23,0.9);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 28px;
@@ -496,11 +510,13 @@ a { text-decoration: none; color: inherit; }
 /* ===== CTA BANNER ===== */
 .cta-banner {
   padding: 90px 0;
-  background: linear-gradient(135deg, #0d0520 0%, #0a0e17 40%, #071a0d 100%);
+  background: rgba(10,6,22,0.88);
+  backdrop-filter: blur(4px);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   text-align: center;
   position: relative;
+  z-index: 1;
   overflow: hidden;
 }
 
@@ -525,7 +541,13 @@ a { text-decoration: none; color: inherit; }
 .cta-banner p { color: var(--text-muted); margin-bottom: 32px; font-size: 1.05rem; }
 
 /* ===== CONTACT ===== */
-.contact { padding: 110px 0; }
+.contact {
+  padding: 80px 0;
+  position: relative;
+  z-index: 1;
+  background: rgba(6,9,16,0.78);
+  backdrop-filter: blur(2px);
+}
 
 .contact-grid {
   display: grid;
@@ -541,7 +563,7 @@ a { text-decoration: none; color: inherit; }
   align-items: flex-start;
   gap: 16px;
   padding: 20px;
-  background: var(--bg-card);
+  background: rgba(13,17,23,0.9);
   border: 1px solid var(--border);
   border-radius: 14px;
   transition: border-color 0.3s, transform 0.3s;
@@ -562,7 +584,7 @@ a { text-decoration: none; color: inherit; }
 .contact-item p { color: var(--text-muted); font-size: 0.875rem; }
 
 .contact-form {
-  background: var(--bg-card);
+  background: rgba(13,17,23,0.92);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 36px;
@@ -605,7 +627,10 @@ a { text-decoration: none; color: inherit; }
 .footer {
   padding: 32px 0;
   border-top: 1px solid var(--border);
-  background: #060810;
+  background: rgba(4,6,12,0.92);
+  backdrop-filter: blur(4px);
+  position: relative;
+  z-index: 1;
 }
 
 .footer-inner {
